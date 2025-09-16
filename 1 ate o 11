@@ -1,0 +1,178 @@
+fun main() {
+    while (true) {
+        println("\n===== MENU DE EXERCÍCIOS =====")
+        for (i in 1..11) {
+            println("$i - Exercício $i")
+        }
+        println("0 - Sair")
+        print("Escolha uma opção: ")
+
+        when (readLine()) {
+            "1" -> exercicio1()
+            "2" -> exercicio2()
+            "3" -> exercicio3()
+            "4" -> exercicio4()
+            "5" -> exercicio5()
+            "6" -> exercicio6()
+            "7" -> exercicio7()
+            "8" -> exercicio8()
+            "9" -> exercicio9()
+            "10" -> exercicio10()
+            "11" -> exercicio11()
+            "0" -> {
+                println("Saindo... Obrigado!")
+                break
+            }
+            else -> println("Opção inválida, tente novamente.")
+        }
+    }
+}
+
+// Exercício 1
+fun exercicio1() {
+    print("Digite o primeiro número: ")
+    val n1 = readLine()!!.toInt()
+    print("Digite o segundo número: ")
+    val n2 = readLine()!!.toInt()
+    if (n1 > n2) println("O maior número é: $n1") else println("O maior número é: $n2")
+}
+
+// Exercício 2
+fun exercicio2() {
+    print("Digite um número: ")
+    val n = readLine()!!.toInt()
+    if (n > 0) println("Positivo") else if (n < 0) println("Negativo") else println("Zero")
+}
+
+// Exercício 3
+fun exercicio3() {
+    print("Digite o primeiro número: ")
+    val a = readLine()!!.toInt()
+    print("Digite o segundo número: ")
+    val b = readLine()!!.toInt()
+    print("Digite o terceiro número: ")
+    val c = readLine()!!.toInt()
+    val maior = maxOf(a, b, c)
+    println("O maior é: $maior")
+}
+
+// Exercício 4
+fun exercicio4() {
+    print("Digite o primeiro número: ")
+    val a = readLine()!!.toInt()
+    print("Digite o segundo número: ")
+    val b = readLine()!!.toInt()
+    print("Digite o terceiro número: ")
+    val c = readLine()!!.toInt()
+    val soma = a + b + c - minOf(a, b, c)
+    println("A soma dos dois maiores é: $soma")
+}
+
+// Exercício 5
+fun exercicio5() {
+    var soma = 0.0
+    val numeros = mutableListOf<Double>()
+    for (i in 1..6) {
+        print("Digite o $iº número: ")
+        val valor = readLine()!!.toDouble()
+        numeros.add(valor)
+        soma += valor
+    }
+    val media = soma / 6
+    println("Números informados: $numeros")
+    println("Média: $media")
+}
+
+// Exercício 6
+fun exercicio6() {
+    val numeros = mutableListOf<Int>()
+    for (i in 1..4) {
+        print("Digite o $iº número: ")
+        numeros.add(readLine()!!.toInt())
+    }
+    println("Primeiro: ${numeros.first()}")
+    println("Último: ${numeros.last()}")
+    println("Maior: ${numeros.maxOrNull()}")
+}
+
+// Exercício 7
+fun exercicio7() {
+    val numeros = mutableListOf<Int>()
+    var soma = 0
+    for (i in 1..6) {
+        print("Digite o $iº número: ")
+        val n = readLine()!!.toInt()
+        numeros.add(n)
+        if (n < 72) soma += n
+    }
+    println("Números informados: $numeros")
+    println("Soma dos menores que 72: $soma")
+}
+
+// Exercício 8
+fun exercicio8() {
+    var soma = 0.0
+    var cont = 0
+    for (i in 1..4) {
+        print("Digite o $iº número (entre 0 e 10): ")
+        val n = readLine()!!.toDouble()
+        if (n > 0 && n < 10) {
+            soma += n
+            cont++
+        }
+    }
+    if (cont > 0) {
+        val media = soma / cont
+        println("Média: $media")
+        if (media > 5) println("Você passou no teste") else println("Tente novamente")
+    } else {
+        println("Nenhum número válido foi digitado")
+    }
+}
+
+// Exercício 9
+fun exercicio9() {
+    print("Digite seu ano de nascimento: ")
+    val anoNasc = readLine()!!.toInt()
+    print("Digite o ano atual: ")
+    val anoAtual = readLine()!!.toInt()
+    val idade = anoAtual - anoNasc
+    if (idade >= 16) println("Você pode votar este ano") else println("Você NÃO pode votar este ano")
+}
+
+// Exercício 10
+fun exercicio10() {
+    print("Digite sua altura (em metros): ")
+    val altura = readLine()!!.toDouble()
+    print("Digite seu gênero (1 = feminino, 2 = masculino): ")
+    val genero = readLine()!!.toInt()
+    if (genero == 1) {
+        val pesoIdeal = (62.1 * altura) - 44.7
+        println("Seu peso ideal é: $pesoIdeal")
+    } else if (genero == 2) {
+        val pesoIdeal = (72.7 * altura) - 58
+        println("Seu peso ideal é: $pesoIdeal")
+    } else {
+        println("Opção inválida")
+    }
+}
+
+// Exercício 11
+fun exercicio11() {
+    print("Digite o primeiro número: ")
+    val n1 = readLine()!!.toInt()
+    print("Digite o segundo número: ")
+    val n2 = readLine()!!.toInt()
+    println("Escolha a operação: ")
+    println("1 - Adição")
+    println("2 - Subtração")
+    println("3 - Divisão")
+    println("4 - Multiplicação")
+    when (readLine()!!.toInt()) {
+        1 -> println("Resultado: ${n1 + n2}")
+        2 -> println("Resultado: ${n1 - n2}")
+        3 -> println("Resultado: ${n1 / n2}") 
+        4 -> println("Resultado: ${n1 * n2}")
+        else -> println("Operação inválida")
+    }
+}
